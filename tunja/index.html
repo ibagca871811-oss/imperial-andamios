@@ -220,6 +220,12 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap;
 .lead strong{color:var(--gold2);font-weight:700}
 .hrs{color:var(--mute);font-size:14px;line-height:1.6;margin:0 0 14px}.hrs b{color:var(--gold2)}
 </style>
+<script>
+/* abrir siempre arriba, en el inicio */
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+if(location.hash||location.search)history.replaceState(null,'',location.pathname);
+window.scrollTo(0,0);addEventListener('load',function(){window.scrollTo(0,0)});
+</script>
 </head>
 <body>
 <a class="skip" href="#productos">Saltar al contenido</a>
@@ -585,7 +591,7 @@ document.getElementById('yr').textContent=new Date().getFullYear();
 </script>
 <script>
 /* recarga sola si hay una versión nueva (evita la caché vieja del celular) */
-(function(){var B='1796874529';if(!B||!window.fetch)return;fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j.v&&j.v>B){var k='rl'+j.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1);var u=location.pathname+'?v='+j.v+location.hash;location.replace(u)}}).catch(function(){})})();
+(function(){var B='1796874654';if(!B||!window.fetch)return;fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j.v&&j.v>B){var k='rl'+j.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1);var u=location.pathname+'?v='+j.v;location.replace(u)}}).catch(function(){})})();
 </script>
 </body>
 </html>
