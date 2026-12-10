@@ -189,7 +189,7 @@ h1,h2,.stats b,.figs b,.mgr h3,.dlg h3{font-variant-numeric:lining-nums}
 .tel{font-stretch:80%;font-weight:800;font-size:clamp(30px,4vw,46px);white-space:nowrap;letter-spacing:.01em;display:block;margin-bottom:22px;text-decoration:none}
 .obras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.obras figure{margin:0;position:relative;border-radius:10px;overflow:hidden;aspect-ratio:4/5;background:var(--bg3);border:1px solid var(--line)}.obras figure:first-child{grid-row:span 2;aspect-ratio:auto}.obras img{width:100%;height:100%;object-fit:cover}.obras figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 12px;background:linear-gradient(0deg,rgba(6,14,30,.9),rgba(6,14,30,0));font-size:15px;font-weight:600}
 .pend{display:inline-block;font-size:13px;color:#ffd0d3;background:rgba(224,49,59,.18);border:1px dashed var(--red);border-radius:4px;padding:3px 8px;margin-bottom:16px}
-.other{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);color:var(--mute);font-size:15px}
+.other{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);color:var(--mute);font-size:15px}.other a{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}.other a:hover{color:var(--gold2)}
 .other b{color:var(--ink)}
 footer{border-top:1px solid var(--line);padding:28px max(5vw,16px);color:var(--mute);font-size:14px}
 .vers{max-width:760px;margin:0 auto 26px;padding-bottom:24px;border-bottom:1px solid var(--line);text-align:center}.vers p{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:clamp(19px,2.4vw,24px);line-height:1.35;color:var(--gold2);text-wrap:balance}.vers cite{display:block;margin-top:8px;font-style:normal;font-size:13px;letter-spacing:.04em;color:var(--mute)}
@@ -444,7 +444,7 @@ window.scrollTo(0,0);addEventListener('load',function(){window.scrollTo(0,0)});
     <p class="addr"><a href="https://www.google.com/maps/search/?api=1&query=Carrera%209A%204-03%2C%20Chiquinquir%C3%A1%2C%20Boyac%C3%A1%2C%20Colombia" target="_blank" rel="noopener">Carrera 9A # 4-03, Prados del Sur · Chiquinquirá</a></p>
     <p class="hrs">Oficina: lunes a viernes 7:00 a. m. a 5:30 p. m. · sábados 8:00 a. m. a 1:00 p. m.<br><b>Entregas en obra todos los días, 24 horas, previa programación</b></p>
     <div class="cta"><a class="btn" href="https://wa.me/573214913236" data-q="">Cotizar ahora</a><a class="btn ghost" href="https://wa.me/573214913236" target="_blank" rel="noopener">WhatsApp</a><a class="btn ghost" href="tel:+573214913236">Llamar</a></div>
-    <p class="other">Sede Tunja: Calle 15 # 5-105, Barrio Patriotas<br>imperialandamiosboyaca@gmail.com · Instagram @imperialandamios</p>
+    <p class="other">Sede Tunja: Calle 15 # 5-105, Barrio Patriotas<br>imperialandamiosboyaca@gmail.com · <a href="https://www.instagram.com/imperialandamios/" target="_blank" rel="noopener">Instagram @imperialandamios</a></p>
   </div>
 </div></section>
 
@@ -591,7 +591,7 @@ document.getElementById('yr').textContent=new Date().getFullYear();
 </script>
 <script>
 /* recarga sola si hay una versión nueva (evita la caché vieja del celular) */
-(function(){var B='1796874765';if(!B||!window.fetch)return;fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j.v&&j.v>B){var k='rl'+j.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1);var u=location.pathname+'?v='+j.v;location.replace(u)}}).catch(function(){})})();
+(function(){var B='1796874944';if(!B||!window.fetch)return;fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j.v&&j.v>B){var k='rl'+j.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1);var u=location.pathname+'?v='+j.v;location.replace(u)}}).catch(function(){})})();
 </script>
 </body>
 </html>
