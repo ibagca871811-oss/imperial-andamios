@@ -43,7 +43,7 @@ p{margin:0}
 nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:12px max(5vw,16px)}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none}
-.logo img{height:68px;width:auto}
+.logo img{height:58px;width:auto;filter:drop-shadow(0 0 12px rgba(240,207,106,.28))}
 .mark{width:42px;height:42px;flex:none}
 .wm{display:flex;flex-direction:column;line-height:1}
 .wm b{font-stretch:75%;font-weight:900;font-size:22px;letter-spacing:.01em}
@@ -52,8 +52,8 @@ nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:12px m
 .skip{position:absolute;left:-999px;top:8px;z-index:60;background:var(--red);color:#15110a;padding:10px 16px;border-radius:6px;font-weight:700}.skip:focus{left:12px}
 .links a{text-decoration:none;color:var(--mute);font-size:15px}
 .links a:hover{color:var(--ink)}
-@media(min-width:1281px){nav .wrap{flex-wrap:nowrap;max-width:1480px}.links{flex-wrap:nowrap;gap:clamp(14px,1.35vw,24px)}.links a{white-space:nowrap}}
-@media(max-width:1280px){nav .wrap{row-gap:6px}nav .btn{margin-left:auto}.links{order:3;width:100%;margin:0 calc(-1*max(5vw,16px));padding:2px max(5vw,16px) 4px;flex-wrap:nowrap;overflow-x:auto;gap:20px;scrollbar-width:none}.links::-webkit-scrollbar{display:none}.links a{flex:none;padding:6px 0;white-space:nowrap}.logo img{height:56px}}
+@media(min-width:1401px){nav .wrap{flex-wrap:nowrap;max-width:1480px}.links{flex-wrap:nowrap;gap:clamp(14px,1.35vw,24px)}.links a{white-space:nowrap}}
+@media(max-width:1400px){nav .wrap{row-gap:6px}nav .btn{margin-left:auto}.links{order:3;width:100%;margin:0 calc(-1*max(5vw,16px));padding:2px max(5vw,16px) 4px;flex-wrap:nowrap;overflow-x:auto;gap:20px;scrollbar-width:none}.links::-webkit-scrollbar{display:none}.links a{flex:none;padding:6px 0;white-space:nowrap}.logo img{height:52px}}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:6px;background:var(--red);color:#15110a;text-decoration:none;font-weight:700;border:0;font:inherit;font-weight:700;cursor:pointer}
 .btn:hover{background:var(--red2)}
 .btn:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
@@ -450,14 +450,14 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap;
 
 <script>
 {
-const F={"logo": "../fotos/logo.webp", "hero": "../fotos/hero-tunja.webp", "colgfeat": "../fotos/colgante-feature.webp", "colgobra": "../fotos/colgante-obra.webp", "mfeat": "../fotos/multi-feature.webp", "mobra": "../fotos/multi-obra.webp", "tubfeat": "../fotos/tubular-feature.webp", "tubobra": "../fotos/tubular-obra.webp", "tubgal": ["../fotos/tubular/1.webp", "../fotos/tubular/2.webp", "../fotos/tubular/3.webp"], "cert": "../fotos/certificado.webp", "certificados": "../fotos/certificados.webp", "colgantes": "../fotos/colgantes.webp", "tubulares": "../fotos/tubulares.webp", "obras": ["../fotos/obras/1.webp", "../fotos/obras/2.webp", "../fotos/obras/3.webp", "../fotos/obras/4.webp", "../fotos/obras/5.webp", "../fotos/obras/6.webp", "../fotos/obras/7.webp", "../fotos/obras/8.webp", "../fotos/obras/9.webp", "../fotos/obras/10.webp", "../fotos/obras/11.webp"], "bodega": [], "chiquinquira": ["../fotos/chiquinquira/1.webp", "../fotos/chiquinquira/2.webp", "../fotos/chiquinquira/3.webp", "../fotos/chiquinquira/4.webp"], "testimonios": [], "heroalt": "Torres de andamio multidireccional de Imperial Andamios en la restauraci\u00f3n de un templo"};
+const F={"logo": "../fotos/logo.webp", "logoh": "../fotos/logo-h.webp", "hero": "../fotos/hero-tunja.webp", "colgfeat": "../fotos/colgante-feature.webp", "colgobra": "../fotos/colgante-obra.webp", "mfeat": "../fotos/multi-feature.webp", "mobra": "../fotos/multi-obra.webp", "tubfeat": "../fotos/tubular-feature.webp", "tubobra": "../fotos/tubular-obra.webp", "tubgal": ["../fotos/tubular/1.webp", "../fotos/tubular/2.webp", "../fotos/tubular/3.webp"], "cert": "../fotos/certificado.webp", "certificados": "../fotos/certificados.webp", "colgantes": "../fotos/colgantes.webp", "tubulares": "../fotos/tubulares.webp", "obras": ["../fotos/obras/1.webp", "../fotos/obras/2.webp", "../fotos/obras/3.webp", "../fotos/obras/4.webp", "../fotos/obras/5.webp", "../fotos/obras/6.webp", "../fotos/obras/7.webp", "../fotos/obras/8.webp", "../fotos/obras/9.webp", "../fotos/obras/10.webp", "../fotos/obras/11.webp"], "bodega": [], "chiquinquira": ["../fotos/chiquinquira/1.webp", "../fotos/chiquinquira/2.webp", "../fotos/chiquinquira/3.webp", "../fotos/chiquinquira/4.webp"], "testimonios": [], "heroalt": "Torres de andamio multidireccional de Imperial Andamios en la restauraci\u00f3n de un templo"};
 const WA="https://wa.me/573138759275";
 const STEEL='#9fb0b9',RED='#d4a72c';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* logo: real file if provided, else drawn mark */
 const mark='<svg class="mark" viewBox="0 0 42 42"><rect x="1" y="1" width="40" height="40" rx="6" fill="#18242c" stroke="#2a3a44"/><path d="M9 34V10M33 34V10M9 14h24M9 24h24M9 34h24M9 14l24 10M33 24 9 34" stroke="'+STEEL+'" stroke-width="2.4" fill="none"/><path d="M14 8l3.5-4 3.5 3 3.5-3 3.5 4z" fill="'+RED+'"/></svg>';
-document.getElementById('logo').innerHTML=F.logo?'<img src="'+F.logo+'" alt="Imperial Andamios">':mark+'<span class="wm"><b>IMPERIAL</b><span>Andamios</span></span>';
+document.getElementById('logo').innerHTML=(F.logoh||F.logo)?'<img src="'+(F.logoh||F.logo)+'" alt="Imperial Andamios">':mark+'<span class="wm"><b>IMPERIAL</b><span>Andamios</span></span>';
 
 /* scaffold frame tower (reusable) */
 function tower(x,y,w,lh,n,opts){
