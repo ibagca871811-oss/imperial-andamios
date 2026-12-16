@@ -36,8 +36,21 @@ input[type=text],input[type=number]{font-size:16px;min-height:44px;padding:8px 1
 .qr img,.qr canvas{display:block;width:min(300px,70vw);height:auto}
 .url{font-size:14px;overflow-wrap:anywhere;margin:8px 0}
 .names{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 20px;padding:0;list-style:none}
-.names li{background:var(--pan);padding:6px 12px;border-radius:999px;font-weight:600}
-.big{font-size:clamp(40px,8vw,84px);font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1}
+.names li{background:var(--pan);padding:6px 12px;border-radius:999px;font-weight:600;animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+@keyframes rise{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
+@keyframes pulse{50%{transform:scale(1.18)}}
+.stage{background:#0f1a20;color:#f2f5f7;border-radius:12px;padding:clamp(16px,3vw,32px);--pan:#1d2c35;--line:#2c3e48;--mut:#9fb0ba;--ink:#f2f5f7}
+.stage .alt{background:#26363f;color:#f2f5f7}
+.stage button:not(.alt):not(.red):not(.opt){background:#f2f5f7;color:#0f1a20}
+.stage .qtext{animation:rise .5s ease-out}
+.stage .opt{animation:rise .5s ease-out both}.stage .opt:nth-child(2){animation-delay:.08s}.stage .opt:nth-child(3){animation-delay:.16s}.stage .opt:nth-child(4){animation-delay:.24s}
+.hot{color:#ff4d45;animation:pulse .5s ease-in-out infinite}
+.pod div{animation:rise .7s cubic-bezier(.2,1.3,.4,1) both}
+.pod .ph{visibility:hidden;animation:none}
+.pod small{display:block;opacity:.85}
+#cf{position:fixed;inset:0;pointer-events:none;z-index:50;width:100%;height:100%}
+.big{margin:8px 0 0;font-size:clamp(40px,8vw,84px);font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1}
 .qhead{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;margin-bottom:14px}
 .qtext{font-size:clamp(26px,4.2vw,46px);margin:6px 0 22px}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -89,7 +102,7 @@ const JOIN_URL = 'https://ibagca871811-oss.github.io/imperial-andamios/trivia/';
 const BASE = 'trivia-tesoreria-k7q2m9xw/';
 const BROKERS = ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt'];
 const L = ['A','B','C','D'];
-const SAMPLE = {title:'¿Qué tanto conoces Tesorería e Impuestos?', limit:20, qs:[
+const SAMPLE = {title:'¿Qué tanto conoces Tesorería e Impuestos?', limit:10, qs:[
  {t:'¿Qué entidad recauda los impuestos nacionales en Colombia?', o:['DIAN','Superfinanciera','Banco de la República','Contraloría'], c:0},
  {t:'¿Cuál es la tarifa general del IVA en Colombia?', o:['16%','19%','21%','10%'], c:1},
  {t:'¿Cómo se le dice popularmente al GMF (gravamen a los movimientos financieros)?', o:['El 2x1000','El 4x1000','La retefuente','El ICA'], c:1},
@@ -139,7 +152,7 @@ function takeState(s){
 }
 
 /* ================= PRESENTADOR ================= */
-const H = {tab: 'pantalla', quiz: null, res: {game:'', players:{}, key:[], qs:[], limit:20}, podium: false, timer: null, autoDone: -1};
+const H = {tab: 'pantalla', quiz: null, res: {game:'', players:{}, key:[], qs:[], limit:10}, podium: 0, timer: null, autoDone: -1};
 const saveQuiz = debounce(() => ls.set('tv-quiz', H.quiz), 400);
 const saveRes = debounce(() => ls.set('tv-res', H.res), 400);
 
@@ -149,6 +162,19 @@ function push(patch){
   renderHost();
   pub('state', S, true);
   if(!isUp()) hostNote('Sin conexión a internet. Se enviará cuando vuelva la conexión.');
+}
+function confetti(n){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const cv = document.createElement('canvas'); cv.id = 'cf'; document.body.appendChild(cv);
+  const W = cv.width = innerWidth, Hh = cv.height = innerHeight, x = cv.getContext('2d');
+  const cols = ['#e3120b', '#2e6f8e', '#f2c230', '#1f7a4d', '#7a3e65', '#ffffff'];
+  const ps = Array.from({length: n || 160}, () => ({x: W / 2 + (Math.random() - .5) * W * .3, y: Hh * .35, vx: (Math.random() - .5) * 16, vy: -Math.random() * 16 - 4, r: Math.random() * 6 + 4, a: Math.random() * 6, va: (Math.random() - .5) * .4, c: cols[Math.random() * cols.length | 0]}));
+  const t0 = performance.now();
+  (function f(t){
+    x.clearRect(0, 0, W, Hh);
+    ps.forEach(p => {p.vy += .35; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.a += p.va; x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.fillStyle = p.c; x.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2); x.restore()});
+    if(t - t0 < 3800) requestAnimationFrame(f); else cv.remove();
+  })(t0);
 }
 function hostNote(t){const n = $('#hnote'); if(n) n.textContent = t}
 
@@ -169,6 +195,11 @@ function absorb(key, name, ans){
 let hostRaf = 0;
 function scheduleHost(){if(hostRaf) return; hostRaf = requestAnimationFrame(() => {hostRaf = 0; if(H.tab !== 'preguntas') renderHost()})}
 
+let AC = null;
+function ac(){try{AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if(AC.state === 'suspended') AC.resume()}catch(e){} return AC}
+addEventListener('pointerdown', ac, {once: true});
+function beep(f, d, w){const a = AC; if(!a) return; try{const o = a.createOscillator(), g = a.createGain(), t = a.currentTime + (w || 0); o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.25, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g).connect(a.destination); o.start(t); o.stop(t + d + .05)}catch(e){}}
+function fanfare(short){(short ? [523, 784] : [523, 659, 784, 1047]).forEach((f, i) => beep(f, short ? .18 : .35, i * .13))}
 function ranking(){
   const r = H.res, lim = (r.limit || 20) * 1000 + 2500;
   return Object.entries(r.players).map(([k, p]) => {
@@ -182,7 +213,7 @@ const answeredNow = () => S && S.phase === 'q' ? Object.values(H.res.players).fi
 function openRoom(){
   const game = uid();
   H.res = {game, players: {}, key: [], qs: [], limit: H.quiz.limit};
-  H.podium = false; H.autoDone = -1;
+  H.podium = 0; H.autoDone = -1;
   saveRes();
   push({phase: 'lobby', game, qi: -1, total: H.quiz.qs.length, title: H.quiz.title, q: null, correct: null, counts: null, limit: H.quiz.limit});
 }
@@ -207,6 +238,7 @@ function reveal(){
   const counts = [0, 0, 0, 0];
   Object.values(H.res.players).forEach(p => {const a = p.ans[S.qi]; if(a) counts[a.c]++});
   push({phase: 'reveal', correct: H.res.key[S.qi], counts});
+  fanfare(true);
 }
 function next(){
   if(!S) return;
@@ -217,8 +249,10 @@ function tick(){
   if(!S || S.phase !== 'q') return;
   const lim = (S.limit || 20) * 1000, left = Math.max(0, lim - (Date.now() - S.startedAt));
   const c = $('#cd'), b = $('#cdbar');
-  if(c) c.textContent = Math.ceil(left / 1000);
+  const sec = Math.ceil(left / 1000);
+  if(c){c.textContent = sec; c.classList.toggle('hot', sec <= 3 && left > 0)}
   if(b) b.style.width = (left / lim * 100) + '%';
+  if(sec <= 3 && sec > 0 && H.lastBeep !== S.qi + ':' + sec){H.lastBeep = S.qi + ':' + sec; beep(880, .08)}
   const nP = Object.keys(H.res.players).length;
   if(H.autoDone !== S.qi && (left <= 0 || (nP > 0 && answeredNow() >= nP && Date.now() - S.startedAt > 1500))){H.autoDone = S.qi; reveal()}
 }
@@ -230,7 +264,7 @@ function hostTabs(){
 function renderHost(){
   if(mode !== 'host') return;
   let h = hostTabs();
-  if(H.tab === 'pantalla') h += screenHtml();
+  if(H.tab === 'pantalla') h += `<div class="stage">${screenHtml()}</div>`;
   else if(H.tab === 'resultados') h += resultsHtml();
   else h += editorHtml();
   h += `<p id="hnote" class="mut small"></p>`;
@@ -280,10 +314,13 @@ function screenHtml(){
         : `<span class="mut">${answeredNow()} de ${names.length} respondieron</span><button data-act="reveal">Mostrar respuesta</button>`}</div>`;
   }
   // fin
-  const r = ranking().slice(0, 3);
-  const pod = H.podium && r.length ? `<div class="pod">${[r[1], r[0], r[2]].map((x, i) => x ? `<div><span>${['2.º', '1.º', '3.º'][i]}</span><strong>${esc(x.name)}</strong><span>${x.ok} aciertos</span></div>` : '<div></div>').join('')}</div>` : '';
-  return `<h2 class="qtext">¡Terminó la trivia!</h2>${pod}
-    <div class="row"><button class="red" data-act="podium">${H.podium ? 'Ocultar ganadores' : 'Mostrar ganadores en pantalla'}</button><button class="alt" data-act="tab-res">Ver resultados completos</button><button class="alt" data-act="open">Nueva partida</button></div>`;
+  const r = ranking().slice(0, 3), st = H.podium;
+  const need = [2, 1, 3]; // posición de cada columna: 2.º, 1.º, 3.º
+  const shown = pos => r[pos - 1] && st >= 4 - pos;
+  const pod = `<div class="pod">${need.map(pos => shown(pos) ? `<div><span>${pos}.º lugar</span><strong>${esc(r[pos - 1].name)}</strong><small>${r[pos - 1].ok} ${r[pos - 1].ok === 1 ? 'acierto' : 'aciertos'} · ${secs(r[pos - 1].t)}</small></div>` : '<div class="ph"></div>').join('')}</div>`;
+  const nextLbl = st === 0 ? 'Revelar 3.er lugar' : st === 1 ? 'Revelar 2.º lugar' : st === 2 ? 'Revelar al ganador' : '';
+  return `<h2 class="qtext">${st >= 3 && r[0] ? '¡Felicitaciones, ' + esc(r[0].name) + '!' : '¡Terminó la trivia! ¿Quién ganó?'}</h2>${st ? pod : ''}
+    <div class="row">${nextLbl && r.length ? `<button class="red" data-act="podium">${nextLbl}</button>` : ''}<button class="alt" data-act="tab-res">Ver todas las posiciones</button><button class="alt" data-act="open">Nueva partida</button></div>`;
 }
 function resultsHtml(){
   const r = ranking();
@@ -316,7 +353,12 @@ app.addEventListener('click', e => {
   else if(a === 'start') startGame();
   else if(a === 'reveal'){H.autoDone = S.qi; reveal()}
   else if(a === 'next') next();
-  else if(a === 'podium'){H.podium = !H.podium; renderHost()}
+  else if(a === 'podium'){
+    const r = ranking(); H.podium++;
+    while(H.podium < 3 && !r[3 - H.podium]) H.podium++;
+    renderHost();
+    if(H.podium >= 3){fanfare(); confetti(260)} else beep(520, .15);
+  }
   else if(a === 'tab-res'){H.tab = 'resultados'; renderHost()}
   else if(a === 'copy') copy(JOIN_URL, b);
   else if(a === 'print') printQR();
@@ -394,12 +436,14 @@ function renderPlayer(){
     h += `<p class="res">¡Listo, ${esc(P.name)}!</p><p class="msg">Ya estás adentro. Mira la pantalla y espera a que empiece.</p>`;
   } else if(S.phase === 'q'){
     const a = P.my.ans[S.qi];
-    h += `<div class="qhead"><span class="mut">Pregunta ${S.qi + 1} de ${S.total}</span><span class="big" id="pcd" style="font-size:44px"></span></div>
+    h += `<div class="qhead"><span class="mut">Pregunta ${S.qi + 1} de ${S.total}</span><span class="big" id="pcd" style="font-size:52px"></span></div>
       <div class="bar"><div id="pbar"></div></div><h2 style="font-size:24px;margin:4px 0 18px">${esc(S.q.t)}</h2>`;
     h += a ? `<p class="res okc">Respuesta enviada</p><p class="msg">Elegiste ${L[a.c]} en ${secs(a.ms)}. Espera el resultado.</p>`
       : `<div class="opts" style="grid-template-columns:minmax(0,1fr)">${S.q.o.map((o, i) => `<button type="button" class="opt c${i}" data-ans="${i}"><b>${L[i]}</b><span>${esc(o)}</span></button>`).join('')}</div>`;
   } else if(S.phase === 'reveal'){
     const a = P.my.ans[S.qi], ok = a && a.c === S.correct;
+    const ck = S.game + ':' + S.qi;
+    if(P.cf !== ck){P.cf = ck; setTimeout(() => {if(ok){confetti(120); try{navigator.vibrate && navigator.vibrate([60, 40, 60])}catch(e){}} else {try{navigator.vibrate && navigator.vibrate(200)}catch(e){}}}, 50)}
     h += `<p class="mut">Pregunta ${S.qi + 1} de ${S.total}</p><p class="res ${ok ? 'okc' : 'bad'}">${a ? (ok ? '¡Correcto!' : 'Incorrecto') : 'No respondiste'}</p>
       <p class="msg">La respuesta era <strong>${L[S.correct]}: ${esc(S.q.o[S.correct])}</strong>${ok ? ` y respondiste en ${secs(a.ms)}.` : '.'}</p>`;
   } else {
@@ -414,7 +458,7 @@ function ptick(){
   if(mode !== 'play' || !S || S.phase !== 'q') return;
   const lim = (S.limit || 20) * 1000, left = Math.max(0, lim - (Date.now() - shownAt()));
   const c = $('#pcd'), b = $('#pbar');
-  if(c) c.textContent = Math.ceil(left / 1000);
+  if(c){const sec = Math.ceil(left / 1000); c.textContent = sec; c.classList.toggle('hot', sec <= 3 && left > 0)}
   if(b) b.style.width = (left / lim * 100) + '%';
   if(left <= 0 && !P.my.ans[S.qi]) document.querySelectorAll('[data-ans]').forEach(x => x.disabled = true);
 }
